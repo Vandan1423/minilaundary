@@ -1,0 +1,56 @@
+:root {
+	--theme-bg: #f3efe7;
+	--theme-surface: #fffdf9;
+	--theme-text: #1c2330;
+	--theme-muted: #5f6673;
+	--theme-border: #d7d0c3;
+	--theme-accent: #1b5ebd;
+	--theme-accent-soft: #e9f0ff;
+	--theme-danger: #b42318;
+	--theme-shadow: 0 30px 60px -38px rgba(8, 20, 40, 0.6);
+	--theme-radius: 20px;
+	color-scheme: light;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	width: 100%;
+	min-height: 100vh;
+	margin: 0;
+}
+
+body {
+	color: var(--theme-text);
+	background:
+		radial-gradient(circle at 15% 15%, rgba(27, 94, 189, 0.13), transparent 34%),
+		radial-gradient(circle at 85% 85%, rgba(20, 140, 124, 0.12), transparent 36%),
+		var(--theme-bg);
+	font-family: 'Avenir Next', 'Nunito Sans', 'Trebuchet MS', sans-serif;
+	line-height: 1.45;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+	margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}

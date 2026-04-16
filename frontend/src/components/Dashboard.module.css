@@ -1,0 +1,147 @@
+.wrapper {
+	display: grid;
+	gap: 12px;
+}
+
+.headerRow {
+	border: 1px solid var(--theme-border, #d7d0c3);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 94%, white 6%);
+	padding: 14px 16px;
+	display: grid;
+	gap: 4px;
+}
+
+.heading {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--theme-text, #1c2330);
+}
+
+.subheading {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.45;
+	color: var(--theme-muted, #5f6673);
+}
+
+.feedbackCard {
+	border: 1px solid var(--theme-border, #d7d0c3);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 94%, white 6%);
+	padding: 16px;
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+}
+
+.feedbackText {
+	margin: 0;
+	color: var(--theme-muted, #5f6673);
+}
+
+.feedbackError {
+	margin: 0;
+	color: var(--theme-danger, #b42318);
+}
+
+.retryButton {
+	min-height: 38px;
+	padding: 0 14px;
+	border-radius: 10px;
+	border: 1px solid var(--theme-border, #d7d0c3);
+	font: inherit;
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: var(--theme-text, #1c2330);
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 90%, white 10%);
+	cursor: pointer;
+	transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.retryButton:hover {
+	transform: translateY(-1px);
+	border-color: color-mix(in oklab, var(--theme-accent, #1b5ebd) 36%, white 64%);
+}
+
+.statsGrid {
+	display: grid;
+	gap: 10px;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.statCard {
+	border: 1px solid var(--theme-border, #d7d0c3);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 95%, white 5%);
+	padding: 14px;
+	box-shadow: 0 14px 28px -30px rgba(8, 20, 40, 0.55);
+}
+
+.statLabel {
+	margin: 0;
+	font-size: 0.8rem;
+	color: var(--theme-muted, #5f6673);
+}
+
+.statValue {
+	margin: 8px 0 0;
+	font-size: clamp(1.18rem, 2.1vw, 1.58rem);
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--theme-text, #1c2330);
+}
+
+.statusPanel {
+	border: 1px solid var(--theme-border, #d7d0c3);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 94%, white 6%);
+	padding: 14px;
+}
+
+.statusList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.statusItem {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 8px 10px;
+	border: 1px solid color-mix(in oklab, var(--theme-border, #d7d0c3) 82%, white 18%);
+	border-radius: 10px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 92%, white 8%);
+}
+
+.statusCount {
+	min-width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	border: 1px solid color-mix(in oklab, var(--theme-border, #d7d0c3) 80%, white 20%);
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 86%, white 14%);
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--theme-text, #1c2330);
+}
+
+@media (max-width: 760px) {
+	.headerRow,
+	.feedbackCard,
+	.statCard,
+	.statusPanel {
+		border-radius: 12px;
+	}
+
+	.statsGrid {
+		grid-template-columns: 1fr;
+	}
+}

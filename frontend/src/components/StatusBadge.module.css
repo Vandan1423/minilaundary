@@ -1,0 +1,57 @@
+.badge {
+	--badge-bg: color-mix(in oklab, var(--theme-surface, #fffdf9) 82%, white 18%);
+	--badge-border: color-mix(in oklab, var(--theme-border, #d7d0c3) 84%, white 16%);
+	--badge-dot: var(--theme-muted, #5f6673);
+
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 28px;
+	padding: 0 10px;
+	border-radius: 999px;
+	border: 1px solid var(--badge-border);
+	background: var(--badge-bg);
+	color: var(--theme-text, #1c2330);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	line-height: 1;
+}
+
+.dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: var(--badge-dot);
+}
+
+.received {
+	--badge-bg: color-mix(in oklab, var(--theme-accent-soft, #e9f0ff) 74%, white 26%);
+	--badge-border: color-mix(in oklab, var(--theme-accent, #1b5ebd) 35%, white 65%);
+	--badge-dot: #5578b1;
+}
+
+.processing {
+	--badge-bg: color-mix(in oklab, #cf8e2f 22%, white 78%);
+	--badge-border: color-mix(in oklab, #cf8e2f 44%, white 56%);
+	--badge-dot: #cf8e2f;
+}
+
+.ready {
+	--badge-bg: color-mix(in oklab, #148a72 18%, white 82%);
+	--badge-border: color-mix(in oklab, #148a72 40%, white 60%);
+	--badge-dot: #148a72;
+}
+
+.delivered {
+	--badge-bg: color-mix(in oklab, var(--theme-muted, #5f6673) 20%, white 80%);
+	--badge-border: color-mix(in oklab, var(--theme-muted, #5f6673) 38%, white 62%);
+	--badge-dot: var(--theme-muted, #5f6673);
+}
+
+.unknown {
+	--badge-bg: color-mix(in oklab, var(--theme-surface, #fffdf9) 82%, white 18%);
+	--badge-border: color-mix(in oklab, var(--theme-border, #d7d0c3) 84%, white 16%);
+	--badge-dot: var(--theme-muted, #5f6673);
+}

@@ -1,0 +1,324 @@
+:global(:root) {
+	--theme-bg: #f3efe7;
+	--theme-surface: #fffdf9;
+	--theme-text: #1c2330;
+	--theme-muted: #5f6673;
+	--theme-border: #d7d0c3;
+	--theme-accent: #1b5ebd;
+	--theme-accent-soft: #e9f0ff;
+	--theme-danger: #b42318;
+	--theme-shadow: 0 30px 60px -38px rgba(8, 20, 40, 0.6);
+	--theme-radius: 20px;
+	color-scheme: light;
+}
+
+:global(*) {
+	box-sizing: border-box;
+}
+
+:global(body) {
+	margin: 0;
+	min-height: 100vh;
+	color: var(--theme-text);
+	background:
+		radial-gradient(circle at 15% 15%, rgba(27, 94, 189, 0.13), transparent 34%),
+		radial-gradient(circle at 85% 85%, rgba(20, 140, 124, 0.12), transparent 36%),
+		var(--theme-bg);
+	font-family: 'Avenir Next', 'Nunito Sans', 'Trebuchet MS', sans-serif;
+}
+
+:global(#root) {
+	width: 100%;
+	max-width: none;
+	min-height: 100vh;
+	margin: 0;
+	border: 0;
+}
+
+.page {
+	min-height: 100vh;
+	padding-bottom: 28px;
+}
+
+.content {
+	width: min(1120px, calc(100% - 32px));
+	margin: 0 auto;
+	display: grid;
+	gap: 14px;
+}
+
+.hero {
+	border: 1px solid var(--theme-border);
+	border-radius: var(--theme-radius);
+	background: color-mix(in oklab, var(--theme-surface) 94%, white 6%);
+	box-shadow: var(--theme-shadow);
+	padding: clamp(22px, 2.2vw, 30px);
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.eyebrow {
+	margin: 0;
+	width: fit-content;
+	padding: 5px 11px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--theme-accent);
+	background: var(--theme-accent-soft);
+}
+
+.title {
+	margin: 14px 0 8px;
+	font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--theme-text);
+}
+
+.subtitle {
+	margin: 0;
+	max-width: 560px;
+	line-height: 1.5;
+	color: var(--theme-muted);
+}
+
+.heroActions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ghostButton,
+.primaryLink,
+.searchButton,
+.clearButton,
+.retryButton {
+	min-height: 40px;
+	padding: 0 14px;
+	border-radius: 10px;
+	font: inherit;
+	font-size: 0.88rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+}
+
+.ghostButton,
+.clearButton,
+.retryButton {
+	border: 1px solid var(--theme-border);
+	color: var(--theme-text);
+	background: color-mix(in oklab, var(--theme-surface) 90%, white 10%);
+}
+
+.primaryLink,
+.searchButton {
+	border: 1px solid transparent;
+	color: #fff;
+	background: linear-gradient(135deg, #1b5ebd 0%, #174892 100%);
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ghostButton:hover,
+.primaryLink:hover,
+.searchButton:hover,
+.clearButton:hover,
+.retryButton:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.03);
+}
+
+.ghostButton:disabled {
+	opacity: 0.72;
+	cursor: not-allowed;
+}
+
+.filterPanel {
+	border: 1px solid var(--theme-border);
+	border-radius: 16px;
+	background: color-mix(in oklab, var(--theme-surface) 94%, white 6%);
+	padding: 14px;
+	display: grid;
+	gap: 12px;
+}
+
+.searchForm {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8px;
+}
+
+.searchInput {
+	height: 40px;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1px solid var(--theme-border);
+	background: #fff;
+	font: inherit;
+	font-size: 0.9rem;
+	color: var(--theme-text);
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput:focus {
+	border-color: var(--theme-accent);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--theme-accent) 20%, white 80%);
+}
+
+.searchInput::placeholder {
+	color: color-mix(in oklab, var(--theme-muted) 74%, white 26%);
+}
+
+.statusFilterRow {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.statusButton {
+	min-height: 36px;
+	padding: 4px 8px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid color-mix(in oklab, var(--theme-border) 84%, white 16%);
+	border-radius: 10px;
+	background: color-mix(in oklab, var(--theme-surface) 91%, white 9%);
+	cursor: pointer;
+	transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.statusButton:hover {
+	transform: translateY(-1px);
+	border-color: color-mix(in oklab, var(--theme-accent) 35%, white 65%);
+}
+
+.statusButtonActive {
+	border-color: color-mix(in oklab, var(--theme-accent) 40%, white 60%);
+	background: color-mix(in oklab, var(--theme-accent-soft) 72%, white 28%);
+}
+
+.filterStatusBadge {
+	pointer-events: none;
+}
+
+.allLabel {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--theme-text);
+	padding: 0 4px;
+}
+
+.statusCount {
+	min-width: 22px;
+	height: 22px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--theme-surface) 84%, white 16%);
+	border: 1px solid color-mix(in oklab, var(--theme-border) 78%, white 22%);
+	font-size: 0.74rem;
+	font-weight: 700;
+	color: var(--theme-text);
+}
+
+.clearButton {
+	justify-self: start;
+}
+
+.summaryGrid {
+	display: grid;
+	gap: 10px;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.summaryCard {
+	border: 1px solid var(--theme-border);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface) 94%, white 6%);
+	padding: 14px;
+}
+
+.summaryLabel {
+	margin: 0;
+	font-size: 0.8rem;
+	color: var(--theme-muted);
+}
+
+.summaryValue {
+	margin: 8px 0 0;
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: var(--theme-text);
+}
+
+.feedbackCard,
+.emptyState {
+	border: 1px solid var(--theme-border);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface) 94%, white 6%);
+	padding: 18px;
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+}
+
+.feedbackText,
+.emptyState p {
+	margin: 0;
+	color: var(--theme-muted);
+}
+
+.feedbackError {
+	margin: 0;
+	color: var(--theme-danger);
+}
+
+.ordersGrid {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+@media (max-width: 760px) {
+	.content {
+		width: calc(100% - 20px);
+	}
+
+	.hero,
+	.filterPanel,
+	.summaryCard,
+	.feedbackCard,
+	.emptyState {
+		border-radius: 14px;
+	}
+
+	.heroActions,
+	.searchForm {
+		display: grid;
+		grid-template-columns: 1fr;
+	}
+
+	.ghostButton,
+	.primaryLink,
+	.searchButton {
+		width: 100%;
+	}
+
+	.ordersGrid {
+		grid-template-columns: 1fr;
+	}
+}

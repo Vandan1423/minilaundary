@@ -1,0 +1,392 @@
+:global(:root) {
+	--theme-bg: #f3efe7;
+	--theme-surface: #fffdf9;
+	--theme-text: #1c2330;
+	--theme-muted: #5f6673;
+	--theme-border: #d7d0c3;
+	--theme-accent: #1b5ebd;
+	--theme-accent-soft: #e9f0ff;
+	--theme-danger: #b42318;
+	--theme-shadow: 0 30px 60px -38px rgba(8, 20, 40, 0.6);
+	--theme-radius: 20px;
+	color-scheme: light;
+}
+
+:global(*) {
+	box-sizing: border-box;
+}
+
+:global(body) {
+	margin: 0;
+	min-height: 100vh;
+	color: var(--theme-text);
+	background:
+		radial-gradient(circle at 15% 15%, rgba(27, 94, 189, 0.13), transparent 34%),
+		radial-gradient(circle at 85% 85%, rgba(20, 140, 124, 0.12), transparent 36%),
+		var(--theme-bg);
+	font-family: 'Avenir Next', 'Nunito Sans', 'Trebuchet MS', sans-serif;
+}
+
+:global(#root) {
+	width: 100%;
+	max-width: none;
+	min-height: 100vh;
+	margin: 0;
+	border: 0;
+}
+
+.page {
+	min-height: 100vh;
+	padding-bottom: 28px;
+}
+
+.content {
+	width: min(1120px, calc(100% - 32px));
+	margin: 0 auto;
+	display: grid;
+	gap: 14px;
+}
+
+.hero {
+	border: 1px solid var(--theme-border);
+	border-radius: var(--theme-radius);
+	background: color-mix(in oklab, var(--theme-surface) 94%, white 6%);
+	box-shadow: var(--theme-shadow);
+	padding: clamp(22px, 2.2vw, 30px);
+}
+
+.eyebrow {
+	margin: 0;
+	width: fit-content;
+	padding: 5px 11px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--theme-accent);
+	background: var(--theme-accent-soft);
+}
+
+.pageTitle {
+	margin: 14px 0 8px;
+	font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--theme-text);
+}
+
+.pageSubtitle {
+	margin: 0;
+	max-width: 560px;
+	line-height: 1.5;
+	color: var(--theme-muted);
+}
+
+.formCard,
+.modalCard {
+	border: 1px solid var(--theme-border);
+	border-radius: 16px;
+	background: color-mix(in oklab, var(--theme-surface) 95%, white 5%);
+	box-shadow: 0 18px 42px -36px rgba(8, 20, 40, 0.62);
+	padding: 18px;
+	display: grid;
+	gap: 14px;
+}
+
+.modalCard {
+	padding: 20px;
+	box-shadow: none;
+	border-radius: 18px;
+	max-height: min(84vh, 760px);
+	overflow: auto;
+}
+
+.formHeader {
+	display: grid;
+	gap: 6px;
+}
+
+.badge {
+	margin: 0;
+	width: fit-content;
+	padding: 5px 11px;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--theme-accent);
+	background: var(--theme-accent-soft);
+}
+
+.formTitle {
+	margin: 0;
+	font-size: clamp(1.2rem, 2vw, 1.48rem);
+	line-height: 1.25;
+	color: var(--theme-text);
+}
+
+.formSubtitle {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	color: var(--theme-muted);
+}
+
+.form {
+	display: grid;
+	gap: 14px;
+}
+
+.fieldGridTwo {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.fieldGroup {
+	display: grid;
+	gap: 6px;
+}
+
+.label {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--theme-text);
+}
+
+.input {
+	height: 40px;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1px solid var(--theme-border);
+	background: #fff;
+	font: inherit;
+	font-size: 0.9rem;
+	color: var(--theme-text);
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+	border-color: var(--theme-accent);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--theme-accent) 20%, white 80%);
+}
+
+.input::placeholder {
+	color: color-mix(in oklab, var(--theme-muted) 72%, white 28%);
+}
+
+.garmentsSection {
+	border: 1px solid color-mix(in oklab, var(--theme-border) 82%, white 18%);
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--theme-surface) 92%, white 8%);
+	padding: 12px;
+	display: grid;
+	gap: 10px;
+}
+
+.garmentsHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.sectionTitle {
+	margin: 0;
+	font-size: 0.94rem;
+	font-weight: 700;
+	color: var(--theme-text);
+}
+
+.addRowButton,
+.removeRowButton,
+.secondaryButton,
+.submitButton,
+.secondaryLink {
+	min-height: 38px;
+	padding: 0 12px;
+	border-radius: 10px;
+	font: inherit;
+	font-size: 0.84rem;
+	font-weight: 600;
+	transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+}
+
+.addRowButton,
+.removeRowButton,
+.secondaryButton,
+.secondaryLink {
+	border: 1px solid var(--theme-border);
+	color: var(--theme-text);
+	background: color-mix(in oklab, var(--theme-surface) 90%, white 10%);
+	cursor: pointer;
+}
+
+.secondaryLink {
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.submitButton {
+	border: 1px solid transparent;
+	color: #fff;
+	background: linear-gradient(135deg, #1b5ebd 0%, #174892 100%);
+	cursor: pointer;
+}
+
+.addRowButton:hover,
+.removeRowButton:hover,
+.secondaryButton:hover,
+.submitButton:hover,
+.secondaryLink:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.03);
+}
+
+.addRowButton:disabled,
+.removeRowButton:disabled,
+.secondaryButton:disabled,
+.submitButton:disabled {
+	opacity: 0.72;
+	cursor: not-allowed;
+	transform: none;
+	filter: none;
+}
+
+.garmentList {
+	display: grid;
+	gap: 8px;
+}
+
+.garmentRow {
+	border: 1px solid color-mix(in oklab, var(--theme-border) 80%, white 20%);
+	border-radius: 12px;
+	background: color-mix(in oklab, var(--theme-surface) 93%, white 7%);
+	padding: 10px;
+	display: grid;
+	grid-template-columns: 2.2fr 1fr 1fr auto;
+	gap: 8px;
+	align-items: end;
+}
+
+.garmentFieldWide,
+.garmentFieldCompact {
+	display: grid;
+	gap: 6px;
+}
+
+.errorText,
+.successText {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.4;
+}
+
+.errorText {
+	color: var(--theme-danger);
+}
+
+.successText {
+	color: #0f766e;
+}
+
+.formActions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.modalBackdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(16, 26, 39, 0.44);
+	backdrop-filter: blur(2px);
+	padding: 22px;
+	display: grid;
+	place-items: center;
+	z-index: 2000;
+}
+
+.modalShell {
+	position: relative;
+	width: min(920px, 100%);
+}
+
+.closeModalButton {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	width: 34px;
+	height: 34px;
+	border: 1px solid var(--theme-border);
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--theme-surface) 92%, white 8%);
+	color: var(--theme-text);
+	font-size: 0.9rem;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 12px 25px -18px rgba(8, 20, 40, 0.75);
+	line-height: 1;
+	padding: 0;
+}
+
+.closeModalButton:hover {
+	border-color: color-mix(in oklab, var(--theme-accent) 35%, white 65%);
+}
+
+@media (max-width: 840px) {
+	.content {
+		width: calc(100% - 20px);
+	}
+
+	.hero,
+	.formCard {
+		border-radius: 14px;
+	}
+
+	.fieldGridTwo {
+		grid-template-columns: 1fr;
+	}
+
+	.garmentRow {
+		grid-template-columns: 1fr;
+	}
+
+	.formActions {
+		display: grid;
+		grid-template-columns: 1fr;
+	}
+
+	.secondaryLink,
+	.secondaryButton,
+	.submitButton {
+		width: 100%;
+	}
+
+	.modalBackdrop {
+		padding: 10px;
+	}
+
+	.modalShell {
+		width: 100%;
+	}
+
+	.modalCard {
+		max-height: 88vh;
+		padding: 14px;
+		border-radius: 14px;
+	}
+
+	.closeModalButton {
+		top: 6px;
+		right: 6px;
+	}
+}

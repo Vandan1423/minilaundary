@@ -1,0 +1,267 @@
+.card {
+	border: 1px solid var(--theme-border, #d7d0c3);
+	border-radius: 18px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 94%, white 6%);
+	box-shadow: 0 16px 38px -34px rgba(8, 20, 40, 0.58);
+	padding: 18px;
+	display: grid;
+	gap: 14px;
+}
+
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.identityBlock {
+	display: grid;
+	gap: 4px;
+}
+
+.orderId {
+	margin: 0;
+	width: fit-content;
+	padding: 5px 10px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in oklab, var(--theme-accent, #1b5ebd) 35%, white 65%);
+	background: var(--theme-accent-soft, #e9f0ff);
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--theme-accent, #1b5ebd);
+}
+
+.customerName {
+	margin: 0;
+	font-size: 1.14rem;
+	line-height: 1.2;
+	color: var(--theme-text, #1c2330);
+	letter-spacing: -0.01em;
+}
+
+.phoneNumber {
+	margin: 0;
+	font-size: 0.88rem;
+	color: var(--theme-muted, #5f6673);
+}
+
+.statusBadge {
+	align-self: flex-start;
+}
+
+.metaGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.metaLabel {
+	margin: 0;
+	font-size: 0.76rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--theme-muted, #5f6673);
+}
+
+.metaValue {
+	margin: 4px 0 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--theme-text, #1c2330);
+}
+
+.garmentsSection {
+	border: 1px solid color-mix(in oklab, var(--theme-border, #d7d0c3) 84%, white 16%);
+	border-radius: 14px;
+	padding: 12px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 89%, white 11%);
+	display: grid;
+	gap: 10px;
+}
+
+.sectionHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.sectionTitle {
+	margin: 0;
+	font-size: 0.88rem;
+	font-weight: 700;
+	color: var(--theme-text, #1c2330);
+}
+
+.emptyState {
+	margin: 0;
+	font-size: 0.85rem;
+	color: var(--theme-muted, #5f6673);
+}
+
+.garmentList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.garmentRow {
+	border: 1px solid color-mix(in oklab, var(--theme-border, #d7d0c3) 80%, white 20%);
+	border-radius: 10px;
+	padding: 10px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 91%, white 9%);
+}
+
+.garmentType {
+	margin: 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--theme-text, #1c2330);
+}
+
+.garmentMeta {
+	margin: 2px 0 0;
+	font-size: 0.8rem;
+	color: var(--theme-muted, #5f6673);
+}
+
+.garmentTotal {
+	margin: 0;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--theme-text, #1c2330);
+	white-space: nowrap;
+}
+
+.footer {
+	display: grid;
+	gap: 12px;
+}
+
+.totalBlock {
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1px solid color-mix(in oklab, var(--theme-border, #d7d0c3) 82%, white 18%);
+	background: color-mix(in oklab, var(--theme-surface, #fffdf9) 88%, white 12%);
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.totalLabel {
+	margin: 0;
+	font-size: 0.84rem;
+	color: var(--theme-muted, #5f6673);
+}
+
+.totalValue {
+	margin: 0;
+	font-size: 1.08rem;
+	font-weight: 700;
+	color: var(--theme-text, #1c2330);
+}
+
+.statusControls {
+	display: grid;
+	gap: 8px;
+}
+
+.selectLabel {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--theme-text, #1c2330);
+}
+
+.statusActions {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8px;
+	align-items: center;
+}
+
+.select {
+	height: 40px;
+	padding: 0 10px;
+	border-radius: 10px;
+	border: 1px solid var(--theme-border, #d7d0c3);
+	background: #fff;
+	font: inherit;
+	font-size: 0.88rem;
+	color: var(--theme-text, #1c2330);
+	outline: none;
+}
+
+.select:focus {
+	border-color: var(--theme-accent, #1b5ebd);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--theme-accent, #1b5ebd) 20%, white 80%);
+}
+
+.updateButton {
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	background: linear-gradient(135deg, #1b5ebd 0%, #174892 100%);
+	color: #fff;
+	font: inherit;
+	font-size: 0.86rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.updateButton:hover:enabled {
+	transform: translateY(-1px);
+	filter: brightness(1.03);
+}
+
+.updateButton:disabled {
+	opacity: 0.72;
+	cursor: not-allowed;
+}
+
+.error {
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.35;
+	color: var(--theme-danger, #b42318);
+}
+
+@media (max-width: 680px) {
+	.card {
+		padding: 14px;
+		border-radius: 14px;
+	}
+
+	.metaGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.garmentRow {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.garmentTotal {
+		white-space: normal;
+	}
+
+	.statusActions {
+		grid-template-columns: 1fr;
+	}
+
+	.updateButton {
+		width: 100%;
+	}
+}
