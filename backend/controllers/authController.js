@@ -282,48 +282,42 @@ const logoutUser = async (req, res) => {
 		ensureJwtConfig();
 
 		const providedRefreshToken = getRefreshTokenFromRequest(req);
+		const { secret: refreshSecret } = getRefreshTokenConfig();
 
 		if (!providedRefreshToken) {
-			clearRefreshTokenCookie(res);
-			return res.status(400).json({ message: "Refresh token cookie is required" });
-		}
-
-		const { secret: refreshSecret } = getRefreshTokenConfig();
-		const decoded = jwt.verify(providedRefreshToken, refreshSecret);
-
-		if (decoded.tokenType !== "refresh") {
-			clearRefreshTokenCookie(res);
-			return res.status(401).json({ message: "Invalid refresh token" });
-		}
-
-		const user = await User.findById(decoded.sub).select("+refreshTokenHash");
-
-		if (!user || !user.refreshTokenHash) {
 			clearRefreshTokenCookie(res);
 			return res.status(200).json({ message: "Logged out successfully" });
 		}
 
-		const isRefreshTokenMatch = await bcrypt.compare(
-			providedRefreshToken,
-			user.refreshTokenHash
-		);
+		let decodedToken = null;
 
-		if (!isRefreshTokenMatch) {
+		try {
+			decodedToken = jwt.verify(providedRefreshToken, refreshSecret);
+		} catch (verifyError) {
 			clearRefreshTokenCookie(res);
-			return res.status(401).json({ message: "Invalid refresh token" });
+			return res.status(200).json({ message: "Logged out successfully" });
 		}
 
-		user.refreshTokenHash = null;
-		await user.save();
+		if (decodedToken.tokenType === "refresh" && decodedToken.sub) {
+			const user = await User.findById(decodedToken.sub).select("+refreshTokenHash");
+
+			if (user && user.refreshTokenHash) {
+				const isRefreshTokenMatch = await bcrypt.compare(
+					providedRefreshToken,
+					user.refreshTokenHash
+				);
+
+				if (isRefreshTokenMatch) {
+					user.refreshTokenHash = null;
+					await user.save();
+				}
+			}
+		}
+
 		clearRefreshTokenCookie(res);
 
 		return res.status(200).json({ message: "Logged out successfully" });
 	} catch (error) {
-		if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
-			clearRefreshTokenCookie(res);
-			return res.status(401).json({ message: "Invalid or expired refresh token" });
-		}
-
 		return res.status(500).json({ message: error.message });
 	}
 };
